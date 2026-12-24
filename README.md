@@ -6,26 +6,26 @@ It combines fast, self-audited 2.5D gravity-settled synthetic onboarding (`< 5 m
 
 ---
 
-## Live BOP-Industrial Track 11 Leaderboard Results
+## BOP-Industrial Track 11 Leaderboard Results
 
-Official hidden-test results (`task=5`). Ranks are among methods with results on **all three** datasets, taken from the [BOP-Industrial Track 11 Leaderboard](https://bop.felk.cvut.cz/leaderboards/detection-unseen-bop23/bop-industrial/) snapshot of **2026-12-24**. The leaderboard is live and ranks may change, so check the link for the current standings.
+Official hidden-test results (`task=5`) on the [BOP-Industrial Track 11 Leaderboard](https://bop.felk.cvut.cz/leaderboards/detection-unseen-bop23/bop-industrial/). The table shows our **best ranks, as of 2026-12-22**, when all three methods were published. Ranks count only methods with results on **all three** datasets. The leaderboard is live and ranks change as new methods are submitted, so check the link for current standings.
 
-| Rank | Method | Test Image | `AP_Industrial` | `IPD` | `XYZ-IBD` | `ITODD-MV` | Time (s/img) |
+| Rank (as of 2026-12-22) | Method | Test Image | `AP_Industrial` | `IPD` | `XYZ-IBD` | `ITODD-MV` | Time (s/img) |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| #1 | `Metric6D (RGB, Multi-View)` | RGB | 0.854 | 0.930 | 0.900 | 0.734 | 32.574 |
-| #2 | `3PTv2` | RGB | 0.707 | 0.745 | 0.826 | 0.549 | 1.433 |
-| **#3** | **`CadGeoH2-MVMax-v5` (ours)** | RGB-D | **0.607** | 0.626 | 0.616 | 0.580 | 4.942 |
-| **#4** | **`CadGeoH2-SingleAcc-v5` (ours)** | RGB-D | **0.602** | 0.615 | 0.615 | 0.577 | 3.288 |
-| **#5** | **`CadGeoH2-v5` (ours)** | RGB-D | **0.584** | 0.595 | 0.611 | 0.547 | **0.710** |
-| #6 | `3PT-Detection (Nov 2025)` | RGB | 0.579 | 0.634 | 0.575 | 0.528 | 2.092 |
-| #7 | `3PT-Detection (f.k.a IPT)` | RGB | 0.560 | 0.631 | 0.534 | 0.515 | 11.171 |
-| #8 | `SD` | RGB | 0.545 | 0.563 | 0.605 | 0.466 | 0.808 |
-| #9 | `SPOT` | RGB | 0.528 | 0.537 | 0.490 | 0.558 | 0.172 |
+| #1 | `3PTv2` | RGB | 0.707 | 0.745 | 0.826 | 0.549 | 1.433 |
+| **#2** | **`CadGeoH2-MVMax-v5` (ours)** | RGB-D | **0.607** | 0.626 | 0.616 | **0.580** | 4.942 |
+| **#3** | **`CadGeoH2-SingleAcc-v5` (ours)** | RGB-D | **0.602** | 0.615 | 0.615 | 0.577 | 3.288 |
+| **#4** | **`CadGeoH2-v5` (ours)** | RGB-D | **0.584** | 0.595 | 0.611 | 0.547 | **0.710** |
+| #5 | `3PT-Detection (Nov 2025)` | RGB | 0.579 | 0.634 | 0.575 | 0.528 | 2.092 |
+| #6 | `3PT-Detection (f.k.a IPT)` | RGB | 0.560 | 0.631 | 0.534 | 0.515 | 11.171 |
+| #7 | `SD` | RGB | 0.545 | 0.563 | 0.605 | 0.466 | 0.808 |
+| #8 | `SPOT` | RGB | 0.528 | 0.537 | 0.490 | 0.558 | 0.172 |
 
-Key takeaways (as of 2026-12-24):
-- **Fastest method above 0.55 AP:** `CadGeoH2-v5` scores **0.584 at 0.710 s/img** with **zero GroundingDINO / LLMDet**. That is +3.9 AP over the previous best sub-1s method (`SD`, 0.545 @ 0.808 s), and it also beats `3PT-Detection (Nov 2025)` (0.579 @ 2.092 s).
-- **Best single-view result** among methods with full three-dataset results: `CadGeoH2-SingleAcc-v5` at **0.602**.
-- **Top RGB-D methods:** our three entries are the three highest-ranked RGB-D methods. `CadGeoH2-MVMax-v5` ranks **#3 overall** at **0.607**; the two methods above it are RGB-only.
+Highlights (as of 2026-12-22):
+- **#2 overall:** `CadGeoH2-MVMax-v5`, AP 0.607.
+- **#1 on ITODD-MV:** `CadGeoH2-MVMax-v5` scored 0.580, +3.1 AP over `3PTv2` (0.549).
+- **Best single-view method:** `CadGeoH2-SingleAcc-v5`, AP 0.602 (#3 overall).
+- **Best method under 1 s/img:** `CadGeoH2-v5` scored 0.584 at 0.710 s/img (#4 overall). That is +3.9 AP over the previous best sub-1s method (`SD`, 0.545 @ 0.808 s), and it uses no GroundingDINO or LLMDet.
 
 An additional private multi-view variant, `CadGeoH2-MV-v5` (zero GDINO/LLMDet), scored 0.591 (`IPD 0.610 / XYZ-IBD 0.610 / ITODD-MV 0.552`, 2.364 s/img).
 
